@@ -1,0 +1,20 @@
+참 총효과(로그 월소득) = 0.043
+명세 수 = 32
+추정치: 최소 -0.197, 중앙값 -0.045, 최대 0.050
+5% 수준에서 유의: 양의 방향 8개, 음의 방향 16개, 유의하지 않음 8개
+참값(0.043)이 95% 신뢰구간 안에 있는 명세 = 16개
+
+선택별 평균 추정치
+  ctrl : 없음 -0.172 | 위+취업(처치 후) 0.023 | 인구학 -0.111 | 인구학+사전소득 0.044
+  trim : 그대로 -0.051 | 상위1%제외 -0.057
+  samp : 25-54세 -0.049 | 전체 -0.060
+  se   : 강건 -0.054 | 보통 -0.054
+
+기준 명세 Breusch-Pagan p = 0.5934 (이분산이면 강건 표준오차 보고)
+VIF(D, age, male, lpre) = 1.12, 1.16, 1.01, 1.19
+
+그림용 자료 저장: ch15_rlab_15_1_specs.csv
+실행 환경: R version 4.6.0 (2026-04-24 ucrt), sandwich 3.1.2, lmtest 0.9.40
+Warning messages:
+1: package 'sandwich' was built under R version 4.6.1 
+2: package 'lmtest' was built under R version 4.6.1 

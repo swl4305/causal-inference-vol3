@@ -1,0 +1,24 @@
+[① 그래프] 초안 화살표 9 개, 검증 후 화살표 14 개
+
+[② 뒷문 기준 판정(TRUE = 조정집합)]
+          set draft_graph revised_graph
+       {E, H}       FALSE         FALSE
+    {E, H, A}        TRUE         FALSE
+    {E, H, S}       FALSE         FALSE
+    {E, H, W}       FALSE          TRUE
+ {E, H, W, Q}       FALSE          TRUE
+
+[②-1 관찰 변수만으로 만든 최소 조정집합]
+초안 그래프:    {E, H, A} 
+검증 후 그래프: 없음 
+검증 후 그래프에서 W를 측정할 수 있다면: {E, H, W} 
+
+[③ 검증 후 그래프의 d-분리 확인]
+          statement  dsep
+           Q _||_ E  TRUE
+           Q _||_ H  TRUE
+ Q _||_ Y | D, E, H FALSE
+       A _||_ E | D  TRUE
+       S _||_ H | D  TRUE
+
+[실행 환경] R version 4.3.3 (2024-02-29) (외부 패키지 사용 안 함)

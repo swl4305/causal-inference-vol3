@@ -1,0 +1,34 @@
+# 제12장 합성통제법과 그 확장
+
+『계량 인과추론』 제12장의 보조 자료입니다. 종이책에서 ‘▶ 보조 웹 [번호]’로 안내한 자료와 R 실습 파일을 모았습니다.
+
+## 읽을거리와 실습
+
+| 번호 | 제목 | 본문 위치 | 실습 파일 |
+|---|---|---|---|
+| [사례 12.1](case_12_1.md) | 테러가 없었다면 바스크 경제는 어떠했을까 | 12.1 |  |
+| [사례 12.2](case_12_2.md) | 합성통제가 마리엘 보트리프트 논쟁을 만나다 | 12.2 |  |
+| [현장 12.1](field_12_1.md) | 보육교사 임금 보전 기금은 일자리를 늘렸는가: 미국 워싱턴 DC의 기관 평가 | 12.5 |  |
+| [현장 12.2](field_12_2.md) | 종량제봉투 값을 내리면 쓰레기가 늘어나는가: 부산 자치구의 합성통제 이중차분 | 12.7 |  |
+| [R Lab 12.1](rlab_12_1.md) | 합성 캘리포니아와 위약 검정 | 12.4 | [ch12_rlab_12_1.R](ch12_rlab_12_1.R), [ch12_rlab_12_1_output.txt](ch12_rlab_12_1_output.txt) |
+| [R Lab 12.2](rlab_12_2.md) | 같은 자료, 네 가지 반사실 | 12.7 | [ch12_rlab_12_2.R](ch12_rlab_12_2.R), [ch12_rlab_12_2_output.txt](ch12_rlab_12_2_output.txt) |
+
+## 자료 파일
+
+- [california_prop99.csv](california_prop99.csv)
+
+## 실무용 패키지
+
+[R Lab 12.2](rlab_12_2.md)는 원리를 보이려고 네 추정량을 직접 구현했습니다. 실제 분석에서는 다음 패키지를 쓸 수 있습니다.
+
+```r
+# 합성 이중차분(synthdid)
+install.packages("remotes")
+remotes::install_github("synth-inference/synthdid")
+
+# 증강 합성통제(augsynth)
+remotes::install_github("ebenmichael/augsynth")
+```
+
+---
+[← 전체 목록](../README.md)

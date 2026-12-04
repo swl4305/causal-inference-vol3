@@ -1,0 +1,37 @@
+Loading required package: zoo
+
+Attaching package: ‘zoo’
+
+The following objects are masked from ‘package:base’:
+
+    as.Date, as.Date.numeric
+
+Loading required package: carData
+단순차이   참효과 선택편의 
+  -15.58    -5.00   -10.58 
+[1] -15.58
+  참여자 비참여자 
+    0.50    -0.44 
+통제없음.d     통제.d 
+    -15.58      -5.29 
+       d   health      age 
+1.298263 1.290645 1.006719 
+
+	studentized Breusch-Pagan test
+
+data:  m2
+BP = 3.7363, df = 3, p-value = 0.2914
+
+
+t test of coefficients:
+
+             Estimate Std. Error t value  Pr(>|t|)    
+(Intercept) -9.113983   3.028874  -3.009  0.002634 ** 
+d           -5.285778   0.485505 -10.887 < 2.2e-16 ***
+health      -9.610351   0.252338 -38.085 < 2.2e-16 ***
+age          1.518863   0.041427  36.664 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  정확한통제.d 부정확한통제.d 
+         -5.29         -10.80 

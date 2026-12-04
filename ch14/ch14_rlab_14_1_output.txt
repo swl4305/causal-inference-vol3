@@ -1,0 +1,116 @@
+Registered S3 method overwritten by 'car':
+  method           from
+  na.action.merMod lme4
+== ① 자료와 전통적 계수곱 ==
+표본 크기: 265  처치집단: 68 
+편지 요청 비율(통제/처치): 0.305 0.412 
+a(처치->불안): 1.339  b(불안->편지): 0.064  계수곱 a*b: 0.086  직접효과(c'): 0.019 
+
+== ② 인과 매개분석(상호작용 없음) ==
+
+Causal Mediation Analysis 
+
+Quasi-Bayesian Confidence Intervals
+
+                         Estimate 95% CI Lower 95% CI Upper p-value    
+ACME (control)             0.0837       0.0346       0.1460  <2e-16 ***
+ACME (treated)             0.0843       0.0353       0.1468  <2e-16 ***
+ADE (control)              0.0157      -0.0950       0.1338    0.79    
+ADE (treated)              0.0163      -0.1066       0.1434    0.79    
+Total Effect               0.1000      -0.0284       0.2275    0.15    
+Prop. Mediated (control)   0.7372      -6.3602       5.8004    0.15    
+Prop. Mediated (treated)   0.7604      -5.9305       5.4746    0.15    
+ACME (average)             0.0840       0.0350       0.1468  <2e-16 ***
+ADE (average)              0.0160      -0.0999       0.1384    0.79    
+Prop. Mediated (average)   0.7488      -6.1453       5.6379    0.15    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Sample Size Used: 265 
+
+
+Simulations: 1000 
+
+
+== ② 인과 매개분석(처치x매개 상호작용) ==
+
+Causal Mediation Analysis 
+
+Quasi-Bayesian Confidence Intervals
+
+                         Estimate 95% CI Lower 95% CI Upper p-value    
+ACME (control)            0.07790      0.02745      0.13440  <2e-16 ***
+ACME (treated)            0.09842      0.03508      0.17363  <2e-16 ***
+ADE (control)            -0.00175     -0.10966      0.11643    0.96    
+ADE (treated)             0.01876     -0.10821      0.14908    0.77    
+Total Effect              0.09667     -0.03042      0.22412    0.16    
+Prop. Mediated (control)  0.70115     -6.56704      8.52100    0.16    
+Prop. Mediated (treated)  0.93143     -7.12493      7.76118    0.16    
+ACME (average)            0.08816      0.03606      0.15017  <2e-16 ***
+ADE (average)             0.00851     -0.10641      0.12697    0.89    
+Prop. Mediated (average)  0.81629     -6.43670      8.45195    0.16    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Sample Size Used: 265 
+
+
+Simulations: 1000 
+
+
+상호작용 검정(ACME(처치) - ACME(통제)):
+
+	Test of ACME(1) - ACME(0) = 0
+
+data:  estimates from med.int
+ACME(1) - ACME(0) = 0.021, p-value = 0.4
+alternative hypothesis: true ACME(1) - ACME(0) is not equal to 0
+95 percent confidence interval:
+ -0.02701  0.07520
+
+
+== 기본 가정 점검 ==
+결과 모형 VIF:
+       GVIF Df GVIF^(1/(2*Df))
+emo    1.25  1            1.12
+treat  1.08  1            1.04
+age    1.04  1            1.02
+educ   1.31  3            1.05
+gender 1.03  1            1.01
+income 1.22  1            1.10
+매개변수 모형 Breusch-Pagan 검정:
+
+	studentized Breusch-Pagan test
+
+data:  med.fit
+BP = 7.4, df = 7, p-value = 0.4
+
+매개변수 모형 처치계수(HC2 강건 표준오차):
+  Estimate Std. Error    t value   Pr(>|t|) 
+ 1.3386112  0.3715345  3.6029252  0.0003777 
+
+== ③ 민감도 분석 ==
+
+Mediation Sensitivity Analysis: Average Mediation Effect
+
+Sensitivity Region: ACME for Control Group
+
+     Rho ACME(control) 95% CI Lower 95% CI Upper R^2_M*R^2_Y* R^2_M~R^2_Y~
+[1,] 0.3        0.0076      -0.0016       0.0181         0.09       0.0493
+[2,] 0.4       -0.0077      -0.0199       0.0032         0.16       0.0877
+
+Rho at which ACME for Control Group = 0: 0.3
+R^2_M*R^2_Y* at which ACME for Control Group = 0: 0.09
+R^2_M~R^2_Y~ at which ACME for Control Group = 0: 0.0493 
+
+
+Sensitivity Region: ACME for Treatment Group
+
+     Rho ACME(treated) 95% CI Lower 95% CI Upper R^2_M*R^2_Y* R^2_M~R^2_Y~
+[1,] 0.3        0.0088      -0.0017       0.0227         0.09       0.0493
+[2,] 0.4       -0.0094      -0.0258       0.0039         0.16       0.0877
+
+Rho at which ACME for Treatment Group = 0: 0.3
+R^2_M*R^2_Y* at which ACME for Treatment Group = 0: 0.09
+R^2_M~R^2_Y~ at which ACME for Treatment Group = 0: 0.0493 
+

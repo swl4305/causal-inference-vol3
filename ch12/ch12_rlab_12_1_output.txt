@@ -1,0 +1,20 @@
+== 합성 캘리포니아의 가중치(0보다 큰 주만) ==
+         Utah       Montana        Nevada   Connecticut New Hampshire 
+        0.394         0.232         0.205         0.109         0.045 
+     Colorado 
+        0.015 
+
+사전 적합: 1970–1988 RMSPE = 1.66갑
+1988년: 실제 90.1, 합성 92.0
+2000년: 실제 41.6, 합성 68.2, 차이 -26.6갑
+1989–2000 평균 차이(사후 평균 효과) = -19.5갑
+
+사후/사전 MSPE 비: 캘리포니아 = 154.8, 39개 주 가운데 3위
+위약 p값 = 3/39 = 0.077
+MSPE 비 상위 5개 주:
+  Missouri   Virginia California    Georgia      Texas 
+     572.4      393.1      154.8       82.1       66.9 
+
+그림용 자료 저장: ch12_rlab_12_1_path.csv, ch12_rlab_12_1_placebo.csv
+
+실행 환경: R version 4.3.3 (2024-02-29), quadprog 1.5.8

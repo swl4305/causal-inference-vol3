@@ -1,0 +1,17 @@
+AI 판정 정확도(시나리오 B): 통제 0.937, 처치 0.898
+불만 비율: 사람 판정 통제 0.398 처치 0.307 | AI 판정 통제 0.387 처치 0.267
+
+참 효과 = -0.08, 반복 = 500회
+                            평균추정치 추정치SD 평균SE 포함률
+(가) 사람 판정 400건만          -0.080    0.046  0.048  0.958
+(나) AI 판정 그대로(A)          -0.065    0.014  0.013  0.786
+(다) AI 판정 그대로(B)          -0.124    0.014  0.013  0.104
+(라) PPI++(B, 무작위 검증)      -0.080    0.030  0.031  0.954
+(마) PPI++(B, 짧은 글 검증)     -0.131    0.025  0.025  0.462
+
+그림용 자료 저장: ch15_rlab_15_2_summary.csv
+실행 환경: R version 4.6.0 (2026-04-24 ucrt), ipd 0.4.1, sandwich 3.1.2, lmtest 0.9.40
+Warning messages:
+1: package 'ipd' was built under R version 4.6.1 
+2: package 'sandwich' was built under R version 4.6.1 
+3: package 'lmtest' was built under R version 4.6.1 
