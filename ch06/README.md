@@ -12,5 +12,11 @@
 | [R Lab 6.1](rlab_6_1.md) | 선택편의를 세 요소로 나누고, 통제가 편의를 키우는 경우 보기 | 6.3.3 | [ch06_rlab_6_1.R](ch06_rlab_6_1.R), [ch06_rlab_6_1_output.txt](ch06_rlab_6_1_output.txt) |
 | [R Lab 6.2](rlab_6_2.md) | 배제 제약을 바꾸면 Heckman 보정은 얼마나 흔들리는가 | 6.6.2 | [ch06_rlab_6_2.R](ch06_rlab_6_2.R), [ch06_rlab_6_2_output.txt](ch06_rlab_6_2_output.txt) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 6장’이 가리키는 자료입니다.
+
+- [제6장 복습 문제와 더 읽을거리](review_6.md)
+
 ---
 [← 전체 목록](../README.md)

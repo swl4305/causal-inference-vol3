@@ -13,5 +13,11 @@
 | [R Lab 10.1](rlab_10_1.md) | rdrobust로 하는 샤프 회귀단절: Head Start와 아동 사망 | 10.5.3 | [ch10_rlab_10_1.R](ch10_rlab_10_1.R), [ch10_rlab_10_1_output.txt](ch10_rlab_10_1_output.txt), [ch10_rlab_10_1_rdplot.png](ch10_rlab_10_1_rdplot.png) |
 | [R Lab 10.2](rlab_10_2.md) | 국소 무작위화 추론과 검정력: Head Start 자료로 다시 보기 | 10.8 | [ch10_rlab_10_2.R](ch10_rlab_10_2.R), [ch10_rlab_10_2_output.txt](ch10_rlab_10_2_output.txt) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 10장’이 가리키는 자료입니다.
+
+- [제10장 복습 문제와 더 읽을거리](review_10.md)
+
 ---
 [← 전체 목록](../README.md)

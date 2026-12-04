@@ -15,5 +15,11 @@
 | [R Lab 15.1](rlab_15_1.md) | 같은 자료, 32가지 분석: 명세 곡선으로 분석가의 자유도 보기 | 15.4.2 | [ch15_rlab_15_1.R](ch15_rlab_15_1.R), [ch15_rlab_15_1_output.txt](ch15_rlab_15_1_output.txt), [ch15_rlab_15_1_specs.csv](ch15_rlab_15_1_specs.csv) |
 | [R Lab 15.2](rlab_15_2.md) | AI가 측정한 결과변수: 그대로 쓸 때와 검증 표본으로 바로잡을 때 | 15.6.4 | [ch15_rlab_15_2.R](ch15_rlab_15_2.R), [ch15_rlab_15_2_output.txt](ch15_rlab_15_2_output.txt), [ch15_rlab_15_2_summary.csv](ch15_rlab_15_2_summary.csv) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 15장’이 가리키는 자료입니다.
+
+- [제15장 복습 문제와 더 읽을거리](review_15.md)
+
 ---
 [← 전체 목록](../README.md)

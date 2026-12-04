@@ -11,5 +11,11 @@
 | [R Lab 7.1](rlab_7_1.md) | 같은 가정, 다섯 가지 추정량: NSW 직업훈련 자료 | 7.6 | [ch07_rlab_7_1.R](ch07_rlab_7_1.R), [ch07_rlab_7_1_output.txt](ch07_rlab_7_1_output.txt) |
 | [R Lab 7.2](rlab_7_2.md) | 효과가 0인 약이 사망을 줄여 보이는 이유 | 7.7.2 | [ch07_rlab_7_2.R](ch07_rlab_7_2.R), [ch07_rlab_7_2_output.txt](ch07_rlab_7_2_output.txt) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 7장’이 가리키는 자료입니다.
+
+- [제7장 복습 문제와 더 읽을거리](review_7.md)
+
 ---
 [← 전체 목록](../README.md)

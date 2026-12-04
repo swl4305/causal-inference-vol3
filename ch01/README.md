@@ -11,5 +11,11 @@
 | [R Lab 1.1](rlab_1_1.md) | 가려진 효과: 자기선택이 만드는 편의를 가상 자료로 분해하기 | 1.2.1 | [ch01_rlab_1_1.R](ch01_rlab_1_1.R), [ch01_rlab_1_1_output.txt](ch01_rlab_1_1_output.txt) |
 | [R Lab 1.2](rlab_1_2.md) | 현미경의 배율: 표본 크기에 따른 검정력과 과장비 | 1.4 | [ch01_rlab_1_2.R](ch01_rlab_1_2.R), [ch01_rlab_1_2_output.txt](ch01_rlab_1_2_output.txt) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 1장’이 가리키는 자료입니다.
+
+- [제1장 복습 문제와 더 읽을거리](review_1.md)
+
 ---
 [← 전체 목록](../README.md)

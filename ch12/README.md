@@ -30,5 +30,11 @@ remotes::install_github("synth-inference/synthdid")
 remotes::install_github("ebenmichael/augsynth")
 ```
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 12장’이 가리키는 자료입니다.
+
+- [제12장 복습 문제와 더 읽을거리](review_12.md)
+
 ---
 [← 전체 목록](../README.md)

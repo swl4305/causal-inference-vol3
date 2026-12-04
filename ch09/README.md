@@ -15,5 +15,11 @@
 | [R Lab 9.2](rlab_9_2.md) | 공변량을 넣은 2단계 최소제곱은 누구의 효과인가 | 9.7.3 | [ch09_rlab_9_2.R](ch09_rlab_9_2.R), [ch09_rlab_9_2_output.txt](ch09_rlab_9_2_output.txt) |
 | [R Lab 9.3](rlab_9_3.md) | 약한 도구는 무엇을 망가뜨리는가 | 9.8.3 | [ch09_rlab_9_3.R](ch09_rlab_9_3.R), [ch09_rlab_9_3_output.txt](ch09_rlab_9_3_output.txt) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 9장’이 가리키는 자료입니다.
+
+- [제9장 복습 문제와 더 읽을거리](review_9.md)
+
 ---
 [← 전체 목록](../README.md)

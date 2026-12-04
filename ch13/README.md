@@ -14,5 +14,11 @@
 | [R Lab 13.1](rlab_13_1.md) | 찾은 이질성은 진짜인가 | 13.5.4 | [ch13_rlab_13_1.R](ch13_rlab_13_1.R), [ch13_rlab_13_1_output.txt](ch13_rlab_13_1_output.txt) |
 | [R Lab 13.2](rlab_13_2.md) | 누구에게 줄 것인가: 정책 트리와 필요 기준 배정 | 13.7.2 | [ch13_rlab_13_2.R](ch13_rlab_13_2.R), [ch13_rlab_13_2_output.txt](ch13_rlab_13_2_output.txt) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 13장’이 가리키는 자료입니다.
+
+- [제13장 복습 문제와 더 읽을거리](review_13.md)
+
 ---
 [← 전체 목록](../README.md)

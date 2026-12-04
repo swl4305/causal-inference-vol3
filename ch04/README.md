@@ -12,5 +12,11 @@
 | [R Lab 4.1](rlab_4_1.md) | 동시성 편의와 도구변수: 수요곡선은 어떻게 식별되는가 | 4.2 | [ch04_rlab_4_1.R](ch04_rlab_4_1.R), [ch04_rlab_4_1_output.txt](ch04_rlab_4_1_output.txt) |
 | [R Lab 4.2](rlab_4_2.md) | 실험으로 구조모형을 검증하기 | 4.7 | [ch04_rlab_4_2.R](ch04_rlab_4_2.R), [ch04_rlab_4_2_output.txt](ch04_rlab_4_2_output.txt) |
 
+## 복습 문제와 더 읽을거리
+
+종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 4장’이 가리키는 자료입니다.
+
+- [제4장 복습 문제와 더 읽을거리](review_4.md)
+
 ---
 [← 전체 목록](../README.md)
