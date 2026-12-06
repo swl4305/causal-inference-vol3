@@ -13,6 +13,7 @@
 | [R Lab 8.2](rlab_8_2.md) | 7장의 매칭 추정치는 얼마나 큰 숨은 편의를 견디는가 | 8.6.3 | [ch08_rlab_8_2.R](ch08_rlab_8_2.R), [ch08_rlab_8_2_output.txt](ch08_rlab_8_2_output.txt) |
 | [R Lab 8.3](rlab_8_3.md) | 누락변수는 얼마나 강해야 결론을 뒤집는가: 다르푸르의 폭력 피해와 평화 태도 | 8.8.2 | [ch08_rlab_8_3.R](ch08_rlab_8_3.R), [ch08_rlab_8_3_contour.png](ch08_rlab_8_3_contour.png), [ch08_rlab_8_3_output.txt](ch08_rlab_8_3_output.txt) |
 | [R Lab 8.4](rlab_8_4.md) | 가정 없는 경계를 손으로 계산하기 | 8.2.3 | [ch08_rlab_8_4.R](ch08_rlab_8_4.R), [ch08_rlab_8_4_output.txt](ch08_rlab_8_4_output.txt) |
+| [보충 8.1](supp_8_1.md) | WWC가 허용하는 차등 이탈률 | 8.4.3 |  |
 
 ## AI 실습 코드
 

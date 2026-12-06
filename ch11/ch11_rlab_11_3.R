@@ -103,7 +103,7 @@ row("(5) BJS 대체 추정                  ", bjs$estimate[1])
 row("(6) Gardner 2단계                  ", coef(g2)[1])
 cat("  표준오차: (1)", f3(se(twfe)["D"]), "| (2)", f3(a_nt$overall.se), "| (3)", f3(a_ny$overall.se),
     "| (4)", f3(sa_att[1, 2]), "| (5)", f3(bjs$std.error[1]), "| (6)", f3(se(g2)[1]), "\n")
-cat("  (표준오차는 패키지마다 계산 방식이 달라 크기를 직접 견주지 않는다)\n\n")
+cat("  (표준오차는 패키지마다 계산 방식이 달라 크기를 직접 비교하지 않는다)\n\n")
 
 # ---- 사건연구: 상대시점별 효과 ----
 dat$rel_tw <- ifelse(is.na(dat$rel), -1000, dat$rel)   # 끝내 미처치는 기준 범주

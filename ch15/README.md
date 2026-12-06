@@ -14,6 +14,7 @@
 | [심화 15.2](deep_15_2.md) | PPI++와 DSL의 추정식 | 15.6.4 |  |
 | [R Lab 15.1](rlab_15_1.md) | 같은 자료, 32가지 분석: 명세 곡선으로 분석가의 자유도 보기 | 15.4.2 | [ch15_rlab_15_1.R](ch15_rlab_15_1.R), [ch15_rlab_15_1_output.txt](ch15_rlab_15_1_output.txt), [ch15_rlab_15_1_specs.csv](ch15_rlab_15_1_specs.csv) |
 | [R Lab 15.2](rlab_15_2.md) | AI가 측정한 결과변수: 그대로 쓸 때와 검증 표본으로 바로잡을 때 | 15.6.4 | [ch15_rlab_15_2.R](ch15_rlab_15_2.R), [ch15_rlab_15_2_output.txt](ch15_rlab_15_2_output.txt), [ch15_rlab_15_2_summary.csv](ch15_rlab_15_2_summary.csv) |
+| [보충 15.1](supp_15_1.md) | 설문으로 측정한 효과, 행정 자료로 측정한 효과: 미국 평가기관들의 경험 | 15.5.2 |  |
 
 ## 복습 문제와 더 읽을거리
 
