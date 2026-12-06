@@ -41,7 +41,7 @@
 # ---- 0. 패키지 설치와 불러오기 ------------------------------------------------
 pkgs <- c("ivreg", "sandwich", "ivDiag", "ivmodel")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없으면 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
 suppressPackageStartupMessages({
   library(ivreg)     # 2SLS 추정(ivreg 함수)과 SchoolingReturns 자료
@@ -69,7 +69,7 @@ rob <- function(m, v) {
 }
 
 cat("==============================================================\n")
-cat(" R Lab 10.1  공변량을 넣은 2SLS는 누구의 효과인가\n")
+cat(" R Lab 9.2  공변량을 넣은 2SLS는 누구의 효과인가\n")
 cat("==============================================================\n")
 cat(sprintf("자료: ivreg::SchoolingReturns (Card 1995, NLSYM 1976), n = %d\n", nrow(d)))
 cat("D = 교육 연수, Z = 근처 4년제 대학(1=예), Y = 로그 시간당 임금\n")

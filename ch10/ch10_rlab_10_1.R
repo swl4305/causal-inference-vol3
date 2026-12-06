@@ -19,7 +19,7 @@
 # ---- 0. 패키지 설치와 불러오기 ----------------------------------------------
 pkgs <- c("rdrobust", "rddensity")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없으면 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
 suppressPackageStartupMessages(library(rdrobust))   # RD 그림, 국소다항 추정, 대역폭 선택
 suppressPackageStartupMessages(library(rddensity))  # 배정변수 밀도 검정

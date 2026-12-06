@@ -19,7 +19,7 @@
 # ---- 0. 패키지 준비: 없으면 설치하고 불러온다 ----
 pkgs <- c("wooldridge", "sandwich", "lmtest", "car")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 library(wooldridge)   # injury 자료
 library(sandwich)     # 강건 표준오차(분산 추정)

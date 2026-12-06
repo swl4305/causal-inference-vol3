@@ -10,7 +10,7 @@
 # 본문에는 코드를 싣지 않았다. 실행 결과는 ch08_ailab_8_2_output.txt와 대조한다.
 # ==============================================================================
 
-if (!requireNamespace("EValue", quietly = TRUE)) install.packages("EValue")  # 없으면 설치
+if (!requireNamespace("EValue", quietly = TRUE)) install.packages("EValue", repos = "https://cloud.r-project.org")  # 없으면 설치
 suppressPackageStartupMessages(library(EValue))
 
 show <- function(lab, m) {

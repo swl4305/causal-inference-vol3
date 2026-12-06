@@ -10,8 +10,8 @@
 
 # ---- 0. 패키지 설치와 불러오기 ----------------------------------
 # 처음 한 번만 설치하면 된다. 이미 설치했다면 이 두 줄은 건너뛰어도 된다.
-if (!requireNamespace("randomizr", quietly = TRUE)) install.packages("randomizr")
-if (!requireNamespace("estimatr", quietly = TRUE)) install.packages("estimatr")
+if (!requireNamespace("randomizr", quietly = TRUE)) install.packages("randomizr", repos = "https://cloud.r-project.org")
+if (!requireNamespace("estimatr", quietly = TRUE)) install.packages("estimatr", repos = "https://cloud.r-project.org")
 library(randomizr)   # 무작위배정을 정확하게 수행하는 패키지
 library(estimatr)    # 설계에 맞는 표준오차로 차이를 추정하는 패키지
 

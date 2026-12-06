@@ -21,7 +21,7 @@
 
 # ---- 0. 패키지 설치와 불러오기 ------------------------------------------
 for (p in c("ranger", "sandwich", "lmtest", "car")) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 suppressPackageStartupMessages({
   library(ranger)     # 랜덤 포레스트: 보조 모형(결과·처치 확률) 예측

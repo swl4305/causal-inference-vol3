@@ -17,7 +17,7 @@
 # ---- 0. 패키지 설치와 불러오기 ----------------------------------------------
 pkgs <- c("MatchIt", "rbounds")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없으면 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
 suppressPackageStartupMessages(library(MatchIt))   # 성향점수 매칭
 suppressPackageStartupMessages(library(rbounds))   # Rosenbaum 경계

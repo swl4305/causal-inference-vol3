@@ -28,7 +28,7 @@
 # ==============================================================================
 
 # ---- 0. 패키지 설치와 불러오기 ------------------------------------------------
-if (!requireNamespace("ivmodel", quietly = TRUE)) install.packages("ivmodel")
+if (!requireNamespace("ivmodel", quietly = TRUE)) install.packages("ivmodel", repos = "https://cloud.r-project.org")
 suppressPackageStartupMessages(library(ivmodel))  # ③의 AR 검정 대조용
 
 set.seed(20261102)   # 난수 고정: 누가 돌려도 같은 결과
@@ -95,7 +95,7 @@ padw <- function(x, w, right = TRUE) {
 }
 
 cat("==============================================================\n")
-cat(" R Lab 10.2  약한 도구는 무엇을 망가뜨리는가\n")
+cat(" R Lab 9.3  약한 도구는 무엇을 망가뜨리는가\n")
 cat("==============================================================\n")
 cat(sprintf("가상 자료: n = %d, 경우마다 %s번 반복, 참 효과 = %g\n",
             n, format(R, big.mark = ","), beta))

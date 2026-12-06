@@ -12,7 +12,7 @@
 # ---- 0. 패키지 준비 ----
 pkgs <- c("wooldridge", "sandwich", "lmtest")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 library(wooldridge)   # injury 자료
 library(sandwich)     # 강건 표준오차

@@ -20,7 +20,7 @@
 
 # --- 0. 패키지 준비: 없으면 설치하고 불러온다 -------------------
 for (p in c("car", "lmtest", "sandwich")) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없을 때만 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없을 때만 설치
 }
 suppressPackageStartupMessages({
   library(car)       # VIF(분산팽창계수) 계산

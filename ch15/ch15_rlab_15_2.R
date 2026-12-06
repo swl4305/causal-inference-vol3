@@ -22,7 +22,7 @@
 
 # ---- 0. 패키지 준비 ------------------------------------------------
 for (p in c("ipd", "sandwich", "lmtest")) {                  # 필요한 패키지 목록
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없으면 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
 suppressPackageStartupMessages(library(ipd))        # 예측 기반 추론(PPI, PPI++ 등)
 suppressPackageStartupMessages(library(sandwich))   # 강건 표준오차(HC2)

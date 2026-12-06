@@ -17,7 +17,7 @@
 # ---- 0. 패키지 설치와 불러오기 ----------------------------------------------
 pkgs <- c("sensemakr", "sandwich", "lmtest", "car")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없으면 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
 suppressPackageStartupMessages(library(sensemakr))  # 편R² 민감도 분석
 suppressPackageStartupMessages(library(sandwich))   # 강건 표준오차

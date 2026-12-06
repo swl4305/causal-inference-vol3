@@ -21,7 +21,7 @@
 # ---- 0. 패키지 준비 ----
 pkgs <- c("did", "fixest", "bacondecomp", "HonestDiD")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 suppressPackageStartupMessages({
   library(did)          # Callaway–Sant'Anna, mpdta 자료

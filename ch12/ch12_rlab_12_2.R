@@ -3,7 +3,7 @@
 # 같은 자료, 네 가지 반사실: 이중차분, 합성통제, 합성 이중차분, 증강 합성통제
 # ------------------------------------------------------------
 # 실습 단계
-#  ① R Lab 14.1과 같은 California 담배 판매 자료(39개 주, 1970–2000)를 읽는다.
+#  ① R Lab 12.1과 같은 California 담배 판매 자료(39개 주, 1970–2000)를 읽는다.
 #  ② 네 추정량이 각각 '어떤 가중치'로 반사실을 만드는지 계산한다.
 #     - 이중차분(DiD): 모든 공여 주와 모든 사전 연도에 같은 가중치
 #     - 합성통제(SC): 사전 결과를 맞추는 주 가중치(0 이상, 합 1), 시점 가중치 없음
@@ -18,7 +18,7 @@
 # (ch12_rlab_12_2_output.txt와 대조).
 # ============================================================
 
-if (!requireNamespace("quadprog", quietly = TRUE)) install.packages("quadprog")
+if (!requireNamespace("quadprog", quietly = TRUE)) install.packages("quadprog", repos = "https://cloud.r-project.org")
 library(quadprog)
 
 # --- 1. 자료 ---

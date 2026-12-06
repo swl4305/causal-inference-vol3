@@ -17,7 +17,7 @@
 # ---- 0. 패키지 설치와 불러오기 --------------------------------------
 # 처음 한 번만 설치된다(이미 있으면 건너뜀)
 for (p in c("AER", "sandwich", "lmtest")) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 suppressPackageStartupMessages(library(AER))       # ivreg(): 2단계 최소제곱과 진단 검정
 suppressPackageStartupMessages(library(sandwich))  # vcovHC(): 이분산에 강건한 표준오차

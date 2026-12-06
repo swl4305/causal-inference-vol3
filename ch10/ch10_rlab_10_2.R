@@ -15,7 +15,7 @@
 # ---- 0. 패키지 설치와 불러오기 ----------------------------------------------
 pkgs <- c("rdrobust", "rdlocrand", "rdpower")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없으면 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
 suppressPackageStartupMessages(library(rdrobust))   # rdpower가 내부에서 사용
 suppressPackageStartupMessages(library(rdlocrand))  # 창 선택과 무작위화 추론

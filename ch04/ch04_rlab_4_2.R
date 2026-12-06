@@ -15,7 +15,7 @@
 # ---- 0. 패키지 준비 ------------------------------------------------
 # 없으면 설치하고 불러온다(강건 표준오차 계산용).
 for (pkg in c("sandwich", "lmtest")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) install.packages(pkg)
+  if (!requireNamespace(pkg, quietly = TRUE)) install.packages(pkg, repos = "https://cloud.r-project.org")
 }
 suppressPackageStartupMessages(library(sandwich))  # 이분산에 강건한 표준오차
 suppressPackageStartupMessages(library(lmtest))    # coeftest(): 강건 표준오차로 계수 검정

@@ -12,7 +12,7 @@
 # --- 0. 패키지 준비 ---------------------------------------------------
 # 필요한 패키지가 없으면 처음 한 번만 자동으로 설치한다.
 for (p in c("lmtest", "sandwich", "car")) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 library(lmtest)    # Breusch-Pagan 이분산 검정, 계수 검정
 library(sandwich)  # 이분산에 강건한 표준오차

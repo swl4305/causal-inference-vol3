@@ -16,7 +16,7 @@
 # ---- 0. 패키지 설치와 불러오기 ------------------------------------------
 # 처음 한 번만 설치된다. 이미 설치되어 있으면 건너뛴다.
 for (p in c("ranger", "sandwich", "lmtest")) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 library(ranger)    # 랜덤 포레스트(보조 모형과 2단계 회귀에 쓴다)
 library(sandwich)  # 이분산에 강건한 표준오차

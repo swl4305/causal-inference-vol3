@@ -17,8 +17,8 @@
 
 # ---- 0. 패키지 준비 --------------------------------------------------
 # 필요한 패키지가 없으면 설치한다(처음 한 번만 설치된다).
-if (!requireNamespace("sandwich", quietly = TRUE)) install.packages("sandwich")
-if (!requireNamespace("lmtest",   quietly = TRUE)) install.packages("lmtest")
+if (!requireNamespace("sandwich", quietly = TRUE)) install.packages("sandwich", repos = "https://cloud.r-project.org")
+if (!requireNamespace("lmtest",   quietly = TRUE)) install.packages("lmtest", repos = "https://cloud.r-project.org")
 suppressPackageStartupMessages(library(sandwich))   # 이분산 강건 표준오차(HC2)를 계산하는 패키지
 suppressPackageStartupMessages(library(lmtest))     # 회귀계수 검정과 Breusch-Pagan 검정을 하는 패키지
 

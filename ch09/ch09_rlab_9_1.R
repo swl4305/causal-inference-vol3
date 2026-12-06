@@ -19,7 +19,7 @@
 
 # ---- 0. 패키지 준비: 없으면 설치하고 불러온다 ----------------------------
 for (p in c("AER", "sandwich", "lmtest")) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)   # 처음 한 번만 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")   # 처음 한 번만 설치
 }
 library(AER)       # ivreg(): 2단계 최소제곱(도구변수 회귀)
 library(sandwich)  # vcovHC(): 이분산 강건 표준오차

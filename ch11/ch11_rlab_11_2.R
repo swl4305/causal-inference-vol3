@@ -18,7 +18,7 @@
 # ---- 0. 패키지 준비 ----
 pkgs <- c("DRDID", "sandwich", "lmtest")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 library(DRDID)     # 이중강건 이중차분(Sant'Anna & Zhao, 2020)
 library(sandwich)

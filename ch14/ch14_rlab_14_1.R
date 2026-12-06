@@ -22,7 +22,7 @@
 # ---- 0. 패키지 설치와 불러오기 ------------------------------------------
 # 처음 한 번만 설치된다. 이미 설치되어 있으면 건너뛴다.
 for (p in c("mediation", "sandwich", "lmtest", "car")) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 suppressPackageStartupMessages({
   library(mediation)  # 인과 매개분석: mediate(), medsens()

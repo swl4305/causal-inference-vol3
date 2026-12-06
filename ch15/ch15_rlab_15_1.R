@@ -20,7 +20,7 @@
 
 # ---- 0. 패키지 준비 ------------------------------------------------
 for (p in c("sandwich", "lmtest")) {                          # 필요한 패키지 목록
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)  # 없으면 설치
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
 suppressPackageStartupMessages(library(sandwich))   # 강건 표준오차(HC1)
 suppressPackageStartupMessages(library(lmtest))     # coeftest, Breusch-Pagan 검정

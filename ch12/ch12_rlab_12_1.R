@@ -18,7 +18,7 @@
 # ============================================================
 
 # --- 0. 패키지 준비: 없으면 설치하고 불러온다 ---
-if (!requireNamespace("quadprog", quietly = TRUE)) install.packages("quadprog")
+if (!requireNamespace("quadprog", quietly = TRUE)) install.packages("quadprog", repos = "https://cloud.r-project.org")
 library(quadprog)   # 가중치를 구하는 2차 계획법(quadratic programming) 풀이기
 
 # --- 1. 자료 읽기 ---

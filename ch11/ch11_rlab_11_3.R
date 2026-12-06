@@ -20,7 +20,7 @@
 # ---- 0. 패키지 준비 ----
 pkgs <- c("fixest", "bacondecomp", "did", "didimputation", "did2s")
 for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
 }
 suppressPackageStartupMessages({
   library(fixest)          # 고정효과 회귀, sunab() 사건연구
