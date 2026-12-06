@@ -14,6 +14,7 @@
 | [R Lab 9.1](rlab_9_1.md) | 처치를 받지 않은 사람이 있을 때 무엇을 비교해야 하는가 | 9.3.3 | [ch09_rlab_9_1.R](ch09_rlab_9_1.R), [ch09_rlab_9_1_output.txt](ch09_rlab_9_1_output.txt) |
 | [R Lab 9.2](rlab_9_2.md) | 공변량을 넣은 2단계 최소제곱은 누구의 효과인가 | 9.7.3 | [ch09_rlab_9_2.R](ch09_rlab_9_2.R), [ch09_rlab_9_2_output.txt](ch09_rlab_9_2_output.txt) |
 | [R Lab 9.3](rlab_9_3.md) | 약한 도구는 무엇을 망가뜨리는가 | 9.8.3 | [ch09_rlab_9_3.R](ch09_rlab_9_3.R), [ch09_rlab_9_3_output.txt](ch09_rlab_9_3_output.txt) |
+| [보충 9.1](supp_9_1.md) | Wald 추정량은 왜 순응자의 효과인가, 그리고 주층화 | 9.2.3 |  |
 
 ## 복습 문제와 더 읽을거리
 

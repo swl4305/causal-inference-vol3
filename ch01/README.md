@@ -10,6 +10,7 @@
 | [심화 1.2](deep_1_2.md) | S형·M형 오류: 부모의 외모와 딸의 비율(Gelman & Carlin, 2014) | 1.4 |  |
 | [R Lab 1.1](rlab_1_1.md) | 가려진 효과: 자기선택이 만드는 편의를 가상 자료로 분해하기 | 1.2.1 | [ch01_rlab_1_1.R](ch01_rlab_1_1.R), [ch01_rlab_1_1_output.txt](ch01_rlab_1_1_output.txt) |
 | [R Lab 1.2](rlab_1_2.md) | 현미경의 배율: 표본 크기에 따른 검정력과 과장비 | 1.4 | [ch01_rlab_1_2.R](ch01_rlab_1_2.R), [ch01_rlab_1_2_output.txt](ch01_rlab_1_2_output.txt) |
+| [보충 1.1](supp_1_1.md) | 학문 분야별 인과추론의 질문과 도구 | 1.6 |  |
 
 ## 복습 문제와 더 읽을거리
 

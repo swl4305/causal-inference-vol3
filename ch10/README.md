@@ -12,6 +12,8 @@
 | [심화 10.2](deep_10_2.md) | 편의보정 강건 추론의 아이디어 | 10.4.3 |  |
 | [R Lab 10.1](rlab_10_1.md) | rdrobust로 하는 샤프 회귀단절: Head Start와 아동 사망 | 10.5.3 | [ch10_rlab_10_1.R](ch10_rlab_10_1.R), [ch10_rlab_10_1_output.txt](ch10_rlab_10_1_output.txt), [ch10_rlab_10_1_rdplot.png](ch10_rlab_10_1_rdplot.png) |
 | [R Lab 10.2](rlab_10_2.md) | 국소 무작위화 추론과 검정력: Head Start 자료로 다시 보기 | 10.8 | [ch10_rlab_10_2.R](ch10_rlab_10_2.R), [ch10_rlab_10_2_output.txt](ch10_rlab_10_2_output.txt) |
+| [보충 10.1](supp_10_1.md) | 한국 정책의 문턱들: 회귀단절 연구의 예 | 10.1.4 |  |
+| [보충 10.2](supp_10_2.md) | 문턱 밖으로 효과를 넓히는 방법 | 10.7.1 |  |
 
 ## 복습 문제와 더 읽을거리
 

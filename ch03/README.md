@@ -10,6 +10,8 @@
 | [현장 3.2](field_3_2.md) | KOICA PDM과 영향평가: 미얀마 새마을 농촌개발 사업 | 3.6 |  |
 | [R Lab 3.1](rlab_3_1.md) | 뒷문 기준을 가상 자료로 확인하기 | 3.3 | [ch03_rlab_3_1.R](ch03_rlab_3_1.R), [ch03_rlab_3_1_output.txt](ch03_rlab_3_1_output.txt) |
 | [R Lab 3.2](rlab_3_2.md) | 교실 시험은 왜 장학금의 효과를 가리는가 | 3.5 | [ch03_rlab_3_2.R](ch03_rlab_3_2.R), [ch03_rlab_3_2_output.txt](ch03_rlab_3_2_output.txt) |
+| [보충 3.1](supp_3_1.md) | DAG의 경제학 뿌리: Philip Wright의 1928년 부록 | 3.1 |  |
+| [보충 3.2](supp_3_2.md) | 뒷문이 막히지 않을 때: 앞문 기준 | 3.3 |  |
 
 ## AI 실습 코드
 

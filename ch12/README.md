@@ -17,6 +17,8 @@
 
 - [california_prop99.csv](california_prop99.csv)
 
+  출처: Abadie, Diamond & Hainmueller(2010)의 캘리포니아 담배세(Proposition 99) 자료를 synthdid R 패키지(Arkhangelsky 외)가 긴 패널 형식으로 정리한 파일(`data/california_prop99.csv`)이다. synthdid 패키지의 라이선스는 GPL (>= 2) 또는 BSD-3-Clause이며, 이 파일도 같은 조건으로 다시 배포한다. 원자료: https://web.stanford.edu/~jhain/synthpage.html, 패키지: https://github.com/synth-inference/synthdid
+
 ## 실무용 패키지
 
 [R Lab 12.2](rlab_12_2.md)는 원리를 보이려고 네 추정량을 직접 구현했습니다. 실제 분석에서는 다음 패키지를 쓸 수 있습니다.
