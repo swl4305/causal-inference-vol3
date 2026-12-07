@@ -1,82 +1,67 @@
 # ==============================================================================
-# 『계량 인과추론』 제8장 [R Lab 8.3] 누락변수는 얼마나 강해야 결론을 뒤집는가:
-#                                     다르푸르 폭력 노출과 평화 태도
+# 『계량 인과추론』 제8장 [R Lab 8.3] 매칭 추정치는 얼마나 큰 숨은 편의를 견디는가:
+#                                     NSW 직업훈련 자료의 Rosenbaum Γ
 # ------------------------------------------------------------------------------
 # 실습 단계
-#   ① 회귀분석: 폭력 피해(directlyharmed)가 평화 태도 지수(peacefactor)에 미친 효과를
-#      마을 고정효과와 공변량을 통제해 추정하고, 기본 가정(VIF, Breusch–Pagan, 강건 표준오차)을 점검
-#   ② 편R² 민감도 분석: 처치의 편R², 강건성 값(RV, RV_α)을 계산
-#   ③ 정식 벤치마킹: '여성(female)' 변수의 1배·2배·3배만큼 강한 교란이 있을 때의 조정 추정치
-#   ④ 등고선 그림(점추정치·t값)을 PNG 파일로 저장
-# 자료: sensemakr 패키지에 들어 있는 darfur 자료(Cinelli & Hazlett, 2020의 실행 예).
-#       공개 자료이며 다르푸르 주민 설문(Darfurian Voices)에서 나왔다.
+#   ① 7장 [R Lab 7.1]과 같은 방식으로 성향점수 매칭(1:1 최근접, 캘리퍼 0.2)을 한다
+#   ② 짝지은 처치·비교 집단의 1978년 소득 차이에 Wilcoxon 부호순위 검정을 적용하고,
+#      Γ를 1부터 키워 가며 p값의 상한을 계산한다(Rosenbaum 경계)
+#   ③ p값의 상한이 0.05를 처음 넘는 Γ(결론이 흔들리기 시작하는 지점)를 찾는다
+#   ④ 그 Γ를 증폭(Rosenbaum & Silber, 2009)해, 처치 쪽 연관 Λ와 결과 쪽 연관 Δ의 조합으로 읽는다
+# 자료: MatchIt 패키지에 들어 있는 lalonde 자료(NSW 처치집단 185명 + CPS-3 비교 집단 429명).
+#       7장 [R Lab 7.1]과 같은 자료다.
 # 본문에는 코드를 싣지 않았다. 실행하면 본문 상자의 출력이 그대로 나온다
-# (ch08_rlab_8_3_output.txt와 대조).
+# (ch08_rlab_8_3_output.txt와 대조). 매칭 결과는 MatchIt 판에 따라 조금 달라질 수 있다.
 # ==============================================================================
 
 # ---- 0. 패키지 설치와 불러오기 ----------------------------------------------
-pkgs <- c("sensemakr", "sandwich", "lmtest", "car")
+pkgs <- c("MatchIt", "rbounds")
 for (p in pkgs) {
   if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
 }
-suppressPackageStartupMessages(library(sensemakr))  # 편R² 민감도 분석
-suppressPackageStartupMessages(library(sandwich))   # 강건 표준오차
-suppressPackageStartupMessages(library(lmtest))     # coeftest(), bptest()
-suppressPackageStartupMessages(library(car))        # vif()
+suppressPackageStartupMessages(library(MatchIt))   # 성향점수 매칭
+suppressPackageStartupMessages(library(rbounds))   # Rosenbaum 경계
 
-data("darfur", package = "sensemakr")   # 자료 불러오기
-cat("표본:", nrow(darfur), "명 | 마을:", length(unique(darfur$village)), "곳\n")
+set.seed(2026)
+data("lalonde", package = "MatchIt")
+d <- lalonde
+d$black  <- as.numeric(d$race == "black")    # 인종을 0/1 변수로 바꾼다
+d$hispan <- as.numeric(d$race == "hispan")
+xs <- c("age", "educ", "black", "hispan", "married", "nodegree", "re74", "re75")
+f_ps <- as.formula(paste("treat ~", paste(xs, collapse = " + ")))
 
-# ---- 1. 회귀분석 -------------------------------------------------------------
-# 결과: 평화 태도 지수(0~1), 처치: 공격으로 직접 다치거나 불구가 되었는지(0/1)
-# 통제: 여성, 나이, 농부·목축인 여부, 과거 투표, 가구원 수, 마을 고정효과
-fit <- lm(peacefactor ~ directlyharmed + age + farmer_dar + herder_dar +
-            pastvoted + hhsize_darfur + female + village, data = darfur)
-b  <- coef(summary(fit))["directlyharmed", ]                       # 일반 표준오차
-# 같은 마을 주민은 비슷한 일을 겪었으므로 마을 단위 군집 강건 표준오차도 함께 본다
-rb <- coeftest(fit, vcov = vcovCL(fit, cluster = ~village))["directlyharmed", ]
-cat("\n[회귀] directlyharmed 계수:", round(b[1], 3),
-    "| 표준오차:", round(b[2], 3), "| t:", round(b[3], 2),
-    "| 마을 군집 강건 표준오차:", round(rb[2], 3), "| 자유도:", fit$df.residual, "\n")
+# ---- 1. 성향점수 매칭(8장과 같은 설정) ---------------------------------------
+m_out <- matchit(f_ps, data = d, method = "nearest", distance = "glm",
+                 link = "linear.logit", caliper = 0.2, ratio = 1)
+mm <- m_out$match.matrix                  # 행: 처치 단위, 값: 짝지은 비교 단위
+keep <- !is.na(mm[, 1])                   # 짝을 찾은 처치 단위만
+yt <- d[rownames(mm)[keep], "re78"]       # 처치 단위의 1978년 소득
+yc <- d[mm[keep, 1], "re78"]              # 짝지은 비교 단위의 1978년 소득
+cat("짝을 찾은 처치집단:", sum(keep), "명 / 185명\n")
+cat("짝 안의 1978년 소득 차이(처치 − 비교) 평균:", round(mean(yt - yc)), "달러",
+    "| 중앙값:", round(median(yt - yc)), "달러\n")
 
-# 기본 가정 점검
-# VIF와 Breusch–Pagan 검정은 마을 고정효과(더미 485개)를 뺀 모형에서 계산한다.
-# 고정효과를 넣은 모형에서는 주민이 한 명뿐인 마을이 많아 두 진단이 의미를 잃는다.
-fit_nov <- lm(peacefactor ~ directlyharmed + age + farmer_dar + herder_dar +
-                pastvoted + hhsize_darfur + female, data = darfur)
-cat("[회귀 진단] VIF 최댓값(마을 고정효과 제외 모형):", round(max(vif(fit_nov)), 2),
-    "| Breusch–Pagan p값(같은 모형):", signif(bptest(fit_nov)$p.value, 3), "\n")
-
-# ---- 2. 편R² 민감도 분석과 3. 정식 벤치마킹 -----------------------------------
-sens <- sensemakr(model = fit, treatment = "directlyharmed",
-                  benchmark_covariates = "female",   # 비교 기준 공변량
-                  kd = 1:3,                          # 처치 쪽 강도: 여성의 1, 2, 3배
-                  ky = 1:3,                          # 결과 쪽 강도: 여성의 1, 2, 3배
-                  q = 1, alpha = 0.05)               # 효과를 0으로 만드는 경우, 5% 수준
-st <- sens$sensitivity_stats
-cat("\n[민감도 통계] 처치의 편R²(R2_YD|X):", sprintf("%.1f%%", 100 * st$r2yd.x),
-    "| RV:", sprintf("%.1f%%", 100 * st$rv_q),
-    "| RV_alpha:", sprintf("%.1f%%", 100 * st$rv_qa), "\n")
-
-bd <- sens$bounds
-cat("\n[벤치마킹] 여성(female)의 k배만큼 강한 교란을 가정할 때\n")
-cat(sprintf("  %-10s %8s %8s %10s %8s %18s\n",
-            "기준", "R2_DZ|X", "R2_YZ|DX", "조정 추정치", "조정 t", "조정 95% 신뢰구간"))
-for (i in seq_len(nrow(bd))) {
-  cat(sprintf("  %-10s %7.1f%% %7.1f%% %10.3f %8.2f    [%6.3f, %6.3f]\n",
-              bd$bound_label[i], 100 * bd$r2dz.x[i], 100 * bd$r2yz.dx[i],
-              bd$adjusted_estimate[i], bd$adjusted_t[i],
-              bd$adjusted_lower_CI[i], bd$adjusted_upper_CI[i]))
+# ---- 2. Rosenbaum 경계: Γ별 p값의 범위 ---------------------------------------
+# psens(): Wilcoxon 부호순위 검정의 한쪽 p값이 Γ에 따라 가질 수 있는 하한과 상한
+ps <- psens(yt, yc, Gamma = 2, GammaInc = 0.1)
+cat("\n[Rosenbaum 경계] '훈련 효과 없음' 가설의 한쪽 p값 범위(Wilcoxon 부호순위 검정)\n")
+cat(sprintf("  %5s %10s %10s\n", "Γ", "p 하한", "p 상한"))
+for (i in seq_len(nrow(ps$bounds))) {
+  cat(sprintf("  %5.1f %10.4f %10.4f\n", ps$bounds[i, 1], ps$bounds[i, 2], ps$bounds[i, 3]))
 }
 
-# ---- 4. 등고선 그림 저장 ------------------------------------------------------
-png("ch08_rlab_8_3_contour.png", width = 1600, height = 800, res = 200)
-par(mfrow = c(1, 2))
-plot(sens, sensitivity.of = "estimate")   # 조정 점추정치 등고선
-plot(sens, sensitivity.of = "t-value")    # 조정 t값 등고선
-dev.off()
-cat("\n[그림] ch08_rlab_8_3_contour.png 저장\n")
+# ---- 3. 결론이 흔들리기 시작하는 Γ -------------------------------------------
+fine <- psens(yt, yc, Gamma = 3, GammaInc = 0.01)$bounds
+g_star <- fine[which(fine[, 3] > 0.05)[1], 1]
+cat("\n[붕괴점] p값의 상한이 0.05를 처음 넘는 Γ:", g_star, "\n")
 
-cat("\n[실행 환경]", R.version.string, "| sensemakr", as.character(packageVersion("sensemakr")),
-    "| sandwich", as.character(packageVersion("sandwich")),
-    "| lmtest", as.character(packageVersion("lmtest")), "\n")
+# ---- 4. 증폭: 같은 Γ를 (Λ, Δ)의 조합으로 읽기 ---------------------------------
+# Γ = (ΛΔ + 1) / (Λ + Δ)  →  Δ = (ΓΛ − 1) / (Λ − Γ)   (Λ > Γ일 때)
+amp <- function(G, L) (G * L - 1) / (L - G)
+L_eq <- g_star + sqrt(g_star^2 - 1)          # Λ = Δ인 경우
+cat("[증폭] Γ =", g_star, "에 해당하는 (Λ, Δ) 조합의 예\n")
+for (L in c(1.5, 2, 3)) if (L > g_star) cat(sprintf("  Λ = %.2f  ↔  Δ = %.2f\n", L, amp(g_star, L)))
+cat(sprintf("  Λ = Δ = %.2f\n", L_eq))
+
+cat("\n[실행 환경]", R.version.string, "| MatchIt", as.character(packageVersion("MatchIt")),
+    "| rbounds", as.character(packageVersion("rbounds")), "\n")

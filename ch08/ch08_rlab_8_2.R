@@ -1,67 +1,77 @@
-# ==============================================================================
-# 『계량 인과추론』 제8장 [R Lab 8.2] 매칭 추정치는 얼마나 큰 숨은 편의를 견디는가:
-#                                     NSW 직업훈련 자료의 Rosenbaum Γ
-# ------------------------------------------------------------------------------
+# =====================================================================
+# 『계량 인과추론』 제8장 R Lab 8.2
+# 제목: 결과가 사라진 사람이 있을 때 경계로 추론하기
+#
 # 실습 단계
-#   ① 8장 [R Lab 8.1]과 같은 방식으로 성향점수 매칭(1:1 최근접, 캘리퍼 0.2)을 한다
-#   ② 짝지은 처치·비교 집단의 1978년 소득 차이에 Wilcoxon 부호순위 검정을 적용하고,
-#      Γ를 1부터 키워 가며 p값의 상한을 계산한다(Rosenbaum 경계)
-#   ③ p값의 상한이 0.05를 처음 넘는 Γ(결론이 흔들리기 시작하는 지점)를 찾는다
-#   ④ 그 Γ를 증폭(Rosenbaum & Silber, 2009)해, 처치 쪽 연관 Λ와 결과 쪽 연관 Δ의 조합으로 읽는다
-# 자료: MatchIt 패키지에 들어 있는 lalonde 자료(NSW 처치집단 185명 + CPS-3 비교 집단 429명).
-#       8장 [R Lab 8.1]과 같은 자료다.
+#   ① 처치가 '결과가 관찰될 확률'을 높이는 가상 실험 자료를 만든다
+#      (직업훈련이 취업을 늘려 임금이 관찰되는 사람이 처치집단에 더 많다).
+#   ② 이탈률(전체·차등)을 계산하고, 관찰된 사람끼리의 단순 비교가
+#      참값에서 얼마나 벗어나는지 본다.
+#   ③ Horowitz–Manski 경계(최악 경계)와 Lee 경계(트리밍 경계)를 직접 계산한다.
+#
+# 자료: 가상 자료(set.seed로 고정). 참값(어느 집단에 배정되든 임금이 관찰되는
+#       사람들의 평균효과)을 알고 있으므로 각 방법을 참값과 견줄 수 있다.
+# 기호: 무작위 배정 = Z, 결과 관찰 여부 = R(1이면 관찰).
 # 본문에는 코드를 싣지 않았다. 실행하면 본문 상자의 출력이 그대로 나온다
-# (ch08_rlab_8_2_output.txt와 대조). 매칭 결과는 MatchIt 판에 따라 조금 달라질 수 있다.
-# ==============================================================================
+# (ch08_rlab_8_2_output.txt와 대조).
+# =====================================================================
 
-# ---- 0. 패키지 설치와 불러오기 ----------------------------------------------
-pkgs <- c("MatchIt", "rbounds")
-for (p in pkgs) {
-  if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")  # 없으면 설치
-}
-suppressPackageStartupMessages(library(MatchIt))   # 성향점수 매칭
-suppressPackageStartupMessages(library(rbounds))   # Rosenbaum 경계
+set.seed(2026)   # 난수를 고정한다
+n <- 4000        # 실험 참여자 수
 
-set.seed(2026)
-data("lalonde", package = "MatchIt")
-d <- lalonde
-d$black  <- as.numeric(d$race == "black")    # 인종을 0/1 변수로 바꾼다
-d$hispan <- as.numeric(d$race == "hispan")
-xs <- c("age", "educ", "black", "hispan", "married", "nodegree", "re74", "re75")
-f_ps <- as.formula(paste("treat ~", paste(xs, collapse = " + ")))
+# ---- ① 가상 자료 만들기 ---------------------------------------------------
+A <- rnorm(n)                         # 관찰되지 않는 능력
+Z <- rbinom(n, 1, 0.5)                # 무작위 배정: 1 = 훈련 제공, 0 = 통제
+# 결과(임금)가 관찰되는지: 능력이 높을수록 취업해 관찰되기 쉽다.
+# 같은 사람이라면 훈련은 관찰될 가능성을 높이기만 하고 낮추지는 않는다(단조성).
+V  <- A + rnorm(n)                    # 취업 성향
+R0 <- as.integer(V > -0.60)           # 통제집단에 배정되었다면 관찰되는가
+R1 <- as.integer(V > -0.90)           # 처치집단에 배정되었다면 관찰되는가(R1 >= R0)
+R  <- ifelse(Z == 1, R1, R0)          # 실제 관찰 여부
 
-# ---- 1. 성향점수 매칭(8장과 같은 설정) ---------------------------------------
-m_out <- matchit(f_ps, data = d, method = "nearest", distance = "glm",
-                 link = "linear.logit", caliper = 0.2, ratio = 1)
-mm <- m_out$match.matrix                  # 행: 처치 단위, 값: 짝지은 비교 단위
-keep <- !is.na(mm[, 1])                   # 짝을 찾은 처치 단위만
-yt <- d[rownames(mm)[keep], "re78"]       # 처치 단위의 1978년 소득
-yc <- d[mm[keep, 1], "re78"]              # 짝지은 비교 단위의 1978년 소득
-cat("짝을 찾은 처치집단:", sum(keep), "명 / 185명\n")
-cat("짝 안의 1978년 소득 차이(처치 − 비교) 평균:", round(mean(yt - yc)), "달러",
-    "| 중앙값:", round(median(yt - yc)), "달러\n")
+# 잠재적 임금(시간당, 천 원): 능력이 높을수록 높다. 훈련 효과는 모두에게 1.0
+W0 <- 12 + 2.5 * A + rnorm(n, 0, 1.5)
+W1 <- W0 + 1.0
+W  <- ifelse(Z == 1, W1, W0)
+W[R == 0] <- NA                       # 관찰되지 않은 사람의 임금은 자료에 없다
 
-# ---- 2. Rosenbaum 경계: Γ별 p값의 범위 ---------------------------------------
-# psens(): Wilcoxon 부호순위 검정의 한쪽 p값이 Γ에 따라 가질 수 있는 하한과 상한
-ps <- psens(yt, yc, Gamma = 2, GammaInc = 0.1)
-cat("\n[Rosenbaum 경계] '훈련 효과 없음' 가설의 한쪽 p값 범위(Wilcoxon 부호순위 검정)\n")
-cat(sprintf("  %5s %10s %10s\n", "Γ", "p 하한", "p 상한"))
-for (i in seq_len(nrow(ps$bounds))) {
-  cat(sprintf("  %5.1f %10.4f %10.4f\n", ps$bounds[i, 1], ps$bounds[i, 2], ps$bounds[i, 3]))
-}
+true_eff <- mean((W1 - W0)[R0 == 1])  # 참값: 어느 쪽이든 관찰되는 사람들(항상 관찰)의 평균효과
 
-# ---- 3. 결론이 흔들리기 시작하는 Γ -------------------------------------------
-fine <- psens(yt, yc, Gamma = 3, GammaInc = 0.01)$bounds
-g_star <- fine[which(fine[, 3] > 0.05)[1], 1]
-cat("\n[붕괴점] p값의 상한이 0.05를 처음 넘는 Γ:", g_star, "\n")
+# ---- ② 이탈률과 단순 비교 -------------------------------------------------
+att_t <- 1 - mean(R[Z == 1])          # 처치집단 이탈률
+att_c <- 1 - mean(R[Z == 0])          # 통제집단 이탈률
+att_all <- 1 - mean(R)                # 전체 이탈률
+naive <- mean(W[Z == 1 & R == 1]) - mean(W[Z == 0 & R == 1])   # 관찰된 사람끼리 비교
 
-# ---- 4. 증폭: 같은 Γ를 (Λ, Δ)의 조합으로 읽기 ---------------------------------
-# Γ = (ΛΔ + 1) / (Λ + Δ)  →  Δ = (ΓΛ − 1) / (Λ − Γ)   (Λ > Γ일 때)
-amp <- function(G, L) (G * L - 1) / (L - G)
-L_eq <- g_star + sqrt(g_star^2 - 1)          # Λ = Δ인 경우
-cat("[증폭] Γ =", g_star, "에 해당하는 (Λ, Δ) 조합의 예\n")
-for (L in c(1.5, 2, 3)) if (L > g_star) cat(sprintf("  Λ = %.2f  ↔  Δ = %.2f\n", L, amp(g_star, L)))
-cat(sprintf("  Λ = Δ = %.2f\n", L_eq))
+# ---- ③-a Horowitz–Manski 경계 ----------------------------------------------
+# 사라진 임금이 가능한 범위 [lo, hi] 안의 어디에나 있을 수 있다고 보고
+# 처치집단·통제집단 평균의 가장 낮은 값과 가장 높은 값을 조합한다.
+lo <- 0; hi <- 30                      # 임금의 가능한 범위(가정): 0 ~ 30천 원
+q1 <- mean(R[Z == 1]); q0 <- mean(R[Z == 0])
+m1 <- mean(W[Z == 1 & R == 1]); m0 <- mean(W[Z == 0 & R == 1])
+hm_lower <- (q1 * m1 + (1 - q1) * lo) - (q0 * m0 + (1 - q0) * hi)
+hm_upper <- (q1 * m1 + (1 - q1) * hi) - (q0 * m0 + (1 - q0) * lo)
 
-cat("\n[실행 환경]", R.version.string, "| MatchIt", as.character(packageVersion("MatchIt")),
-    "| rbounds", as.character(packageVersion("rbounds")), "\n")
+# ---- ③-b Lee 경계 -----------------------------------------------------------
+# 처치집단의 관찰된 사람 가운데 '훈련 덕분에 관찰된 사람'의 비율 p만큼을
+# 위쪽(또는 아래쪽)에서 잘라 내고 통제집단과 비교한다.
+p  <- (q1 - q0) / q1                   # 트리밍 비율
+wt <- sort(W[Z == 1 & R == 1])         # 처치집단의 관찰된 임금(작은 값부터)
+k  <- round(p * length(wt))            # 잘라 낼 사람 수
+lee_lower <- mean(wt[1:(length(wt) - k)]) - m0      # 위쪽 p를 잘라 낸 평균 - 통제 평균
+lee_upper <- mean(wt[(k + 1):length(wt)]) - m0      # 아래쪽 p를 잘라 낸 평균 - 통제 평균
+
+# ---- 결과 출력 -------------------------------------------------------------
+cat(sprintf("이탈률: 처치 %.3f, 통제 %.3f, 전체 %.3f, 차등 %.3f\n", att_t, att_c, att_all, att_c - att_t))
+res <- data.frame(
+  항목 = c("참값: 항상 관찰 유형의 평균효과",
+           "관찰된 사람끼리 단순 비교",
+           "Horowitz-Manski 경계: 하한",
+           "Horowitz-Manski 경계: 상한",
+           "Lee 트리밍 비율 p",
+           "Lee 경계: 하한",
+           "Lee 경계: 상한"),
+  값 = round(c(true_eff, naive, hm_lower, hm_upper, p, lee_lower, lee_upper), 3)
+)
+print(res, row.names = FALSE)
+cat(sprintf("실행 환경: %s (기본 패키지만 사용)\n", R.version.string))

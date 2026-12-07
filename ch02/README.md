@@ -9,7 +9,7 @@
 | [사례 2.2](case_2_2.md) | Head Start: “무엇과 비교하였나”가 바꾼 효과 | 2.8.2 |  |
 | [사례 2.3](case_2_3.md) | 이름만 바꾼 이력서: 인지된 인종의 효과 | 2.9.3 |  |
 | [현장 2.1](field_2_1.md) | 개발협력 평가에서 무엇과 비교하나 | 2.8.2 |  |
-| [R Lab 2.1](rlab_2_1.md) | 잠재적 결과의 세계: 과학 표에서 무작위배정까지 | 2.6.5 | [ch02_rlab_2_1.R](ch02_rlab_2_1.R), [ch02_rlab_2_1_output.txt](ch02_rlab_2_1_output.txt) |
+| [R Lab 2.1](rlab_2_1.md) | 잠재적 결과의 세계: 과학 표에서 무작위 배정까지 | 2.6.5 | [ch02_rlab_2_1.R](ch02_rlab_2_1.R), [ch02_rlab_2_1_output.txt](ch02_rlab_2_1_output.txt) |
 | [R Lab 2.2](rlab_2_2.md) | 회귀계수는 누구의 평균 효과인가 | 2.10.2 | [ch02_rlab_2_2.R](ch02_rlab_2_2.R), [ch02_rlab_2_2_output.txt](ch02_rlab_2_2_output.txt) |
 | [보충 2.1](supp_2_1.md) | John Snow는 무엇을 찾아다녔나: 콜레라 연구의 상세한 재구성 | 2.2 |  |
 

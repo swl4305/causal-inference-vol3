@@ -1,7 +1,7 @@
 # ==============================================================
 # 제3권 제2장 R Lab 2.1  잠재적 결과의 세계
 #   ① 과학 표 만들기  ② ATE·ATT·ATU  ③ 단순 비교의 분해
-#   ④ 무작위배정 1,000회 반복
+#   ④ 무작위 배정 1,000회 반복
 # 이 실습의 자료는 모두 가상으로 만든 것이며 실제 자료가 아니다.
 # 바탕: 저자의 강의자료(계량분석 4-1 제2주 R 실습 1)
 # 본문에는 코드를 싣지 않았다. 이 파일을 RStudio에서 열어 처음부터 끝까지 실행하면
@@ -12,7 +12,7 @@
 # 처음 한 번만 설치하면 된다. 이미 설치했다면 이 두 줄은 건너뛰어도 된다.
 if (!requireNamespace("randomizr", quietly = TRUE)) install.packages("randomizr", repos = "https://cloud.r-project.org")
 if (!requireNamespace("estimatr", quietly = TRUE)) install.packages("estimatr", repos = "https://cloud.r-project.org")
-library(randomizr)   # 무작위배정을 정확하게 수행하는 패키지
+library(randomizr)   # 무작위 배정을 정확하게 수행하는 패키지
 library(estimatr)    # 설계에 맞는 표준오차로 차이를 추정하는 패키지
 
 set.seed(2026)       # 누가 실행해도 같은 결과가 나오도록 난수의 시작점을 고정
@@ -55,7 +55,7 @@ Y1c    <- Y0 + 5
 naive_c <- mean(Y1c[D_self == 1]) - mean(Y0[D_self == 0])
 cat("효과가 같을 때의 단순 비교 =", round(naive_c, 3), "(= 5 +", round(bias0, 3), ")\n")
 
-# ---- ④ 무작위배정을 1,000번 되풀이한다 -----------------------------
+# ---- ④ 무작위 배정을 1,000번 되풀이한다 -----------------------------
 R <- 1000
 naive_rand <- numeric(R)
 for (r in 1:R) {
@@ -66,12 +66,12 @@ cat("무작위배정 1,000회: 단순 비교의 평균 =", round(mean(naive_rand
     " 표준편차 =", round(sd(naive_rand), 3), "\n")
 cat("  최솟값 =", round(min(naive_rand), 3), " 최댓값 =", round(max(naive_rand), 3), "\n")
 
-# 한 번의 무작위배정에서 표준오차와 신뢰구간까지 구해 보기
+# 한 번의 무작위 배정에서 표준오차와 신뢰구간까지 구해 보기
 D_one <- complete_ra(N = N, m = N / 2)
 dat   <- data.frame(Y = ifelse(D_one == 1, Y1, Y0), D = D_one)
 print(difference_in_means(Y ~ D, data = dat))
 
-# 무작위배정 분포를 그림으로 보기(그림 2-4)
+# 무작위 배정 분포를 그림으로 보기(그림 2-4)
 hist(naive_rand, breaks = 30, main = "무작위배정 1,000회의 단순 비교",
      xlab = "단순 비교(처치 평균 - 통제 평균)", col = "grey85", border = "white")
 abline(v = ATE, lwd = 2)            # 세로선: 참 ATE
