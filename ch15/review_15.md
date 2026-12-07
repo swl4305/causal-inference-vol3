@@ -13,7 +13,7 @@
 
 ## 더 읽을거리
 
-- Christensen, G., & Miguel, E. (2018). Transparency, reproducibility, and the credibility of economics research. *Journal of Economic Literature, 56*(3), 920–980. 출판 편의, p-해킹, 사전등록, 자료 공개, 재현을 경제학의 증거로 정리한 종합 리뷰이다.
+- Christensen, G., & Miguel, E. (2018). Transparency, reproducibility, and the credibility of economics research. *Journal of Economic Literature, 56*(3), 920–980. 출판편의, p-해킹, 사전등록, 자료 공개, 재현을 경제학의 증거로 정리한 종합 리뷰이다.
 - Brodeur, A., Mikola, D., Cook, N., Fiala, L., Brailey, T., Briggs, R., de Gendre, A., Dupraz, Y., Gabani, J., Gauriot, R., Haddad, J., Lima, G., Ankel-Peters, J., Dreber, A., Campbell, D., Kattan, L., Marino Fages, D., Mierisch, F., Sun, P., … Zhong, Y. (2026a). Reproducibility and robustness of economics and political science research. *Nature, 652*(8108), 151–156. 상위 학술지 논문 110편의 계산 재현과 강건성을 점검한 대규모 연구로, 재현 점검의 방법과 결과를 함께 보여 준다.
 - Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., & Zrnic, T. (2023). Prediction-powered inference. *Science, 382*(6671), 669–674. AI의 예측과 작은 검증 표본을 결합해 타당한 추론을 하는 방법의 출발점이다.
 - Ludwig, J., Mullainathan, S., & Rambachan, A. (2025). *Large language models: An applied econometric framework* (NBER Working Paper No. 33344). LLM의 쓰임을 예측 문제와 추정 문제로 나누고, 학습 누수와 검증 표본의 조건을 계량경제학의 언어로 정리한다.
