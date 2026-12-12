@@ -3,19 +3,14 @@ Loading required package: carData
 Loading required package: lmtest
 Loading required package: zoo
 
-Attaching package: 'zoo'
+Attaching package: ‘zoo’
 
-The following objects are masked from 'package:base':
+The following objects are masked from ‘package:base’:
 
     as.Date, as.Date.numeric
 
 Loading required package: sandwich
 Loading required package: survival
-Warning messages:
-1: package 'AER' was built under R version 4.6.1 
-2: package 'car' was built under R version 4.6.1 
-3: package 'lmtest' was built under R version 4.6.1 
-4: package 'sandwich' was built under R version 4.6.1 
 == 1. 자료 요약 ==
 표본 10000명, 참여율 0.447, 참여자 평균소득 167.1, 비참여자 평균소득 156.8
 
@@ -27,16 +22,17 @@ Warning messages:
 
 t test of coefficients:
 
-            Estimate Std. Error t value  Pr(>|t|)    
-(Intercept)  148.742      0.849 175.167 < 2.2e-16 ***
-ph            45.146      3.984  11.332 < 2.2e-16 ***
-I(ph^2)      -29.594      4.122  -7.179 < 2.2e-16 ***
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  148.742      0.849  175.17  < 2e-16 ***
+ph            45.146      3.984   11.33  < 2e-16 ***
+I(ph^2)      -29.594      4.122   -7.18  7.5e-13 ***
 ---
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
+본질적 이질성 검정(H0: b2 = 0, 곧 E[Y|P]가 P의 직선): 강건 Wald p = 0.0000
 추정 MTE(u) = 45.1 -59.2 u   (참값: 40 - 50 u)
 
-== 4. 한 곡선, 여러 모수 (월 소득, 만원) ==
+== 4. 한 곡선, 여러 모수 (월 소득, 만 원) ==
        추정치 부트스트랩SE  참값
 ATE     15.55         0.96 15.05
 ATT     28.41         1.95 26.07
@@ -55,4 +51,4 @@ LIV 회귀 VIF(P, P^2) = 17.1, 17.1 (같은 변수의 1·2차항이라 큰 것�
 
 그림용 자료 저장: ch15_rlab_15_1_curve.csv
 
-실행 환경: R version 4.6.0 (2026-04-24 ucrt), AER 1.2.17, sandwich 3.1.2, lmtest 0.9.40, car 3.1.5
+실행 환경: R version 4.3.3 (2024-02-29), AER 1.2.12, sandwich 3.1.0, lmtest 0.9.40, car 3.1.2

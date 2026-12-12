@@ -12,7 +12,7 @@
 #     B: 참여율이 높은 지역의 장려금 인상)의 PRTE를 계산하고
 #     자료를 만든 참값과 비교한다. 표준오차는 부트스트랩(200회)으로 구한다.
 # 자료: 이 스크립트가 만드는 가상 자료(실제 사업 자료가 아님).
-# 본문에는 코드를 싣지 않았다. 실행하면 본문 상자의 출력이 그대로
+# 본문에는 코드를 싣지 않았다. 실행하면 보조 웹 R Lab 15.1 페이지의 출력이 그대로
 # 나온다(ch15_rlab_15_1_output.txt와 대조).
 # ==============================================================
 
@@ -33,7 +33,7 @@ UD <- runif(n)                         # 참여에 대한 '저항'(작을수록 
 g0 <- -0.3; g1 <- 1.2                  # 참여 결정식의 계수(참값)
 P_true <- plogis(g0 + g1 * Z)          # 참 성향점수 P(Z)
 D  <- as.integer(P_true > UD)          # 참여 규칙: P(Z)가 저항 UD보다 크면 참여
-Y0 <- 130 + 40 * UD + rnorm(n, 0, 20)  # 참여하지 않았을 때의 월 소득(만원): 참여 의욕이 큰 사람은 원래 소득이 낮다
+Y0 <- 130 + 40 * UD + rnorm(n, 0, 20)  # 참여하지 않았을 때의 월 소득(만 원): 참여 의욕이 큰 사람은 원래 소득이 낮다
 gain <- 40 - 50 * UD + rnorm(n, 0, 10) # 개인별 이득: 참여 의욕이 큰 사람(UD 작음)일수록 이득이 크다
 Y1 <- Y0 + gain                        # 참여했을 때의 월 소득
 Y  <- ifelse(D == 1, Y1, Y0)           # 연구자가 관찰하는 소득
@@ -89,8 +89,8 @@ cat(sprintf("추정 P(Z)의 범위: 참여자 [%.3f, %.3f], 비참여자 [%.3f, 
 # ---- 4. LIV 회귀와 본질적 이질성 검정 --------------------------------
 cat("\n== 3. LIV: E[Y|P] = a + b1 P + b2 P^2 ==\n")
 ct <- coeftest(fit$liv, vcov = vcovHC(fit$liv, type = "HC1"))
-print(round(ct, 3))
-lh <- linearHypothesis(fit$liv, "I(ph^2) = 0", vcov. = vcovHC(fit$liv, type = "HC1"))
+print(ct, digits = 3)
+lh <- linearHypothesis(fit$liv, "I(ph^2) = 0", vcov. = vcovHC(fit$liv, type = "HC1"), test = "Chisq")  # 카이제곱 형태의 Wald 검정
 cat(sprintf("본질적 이질성 검정(H0: b2 = 0, 곧 E[Y|P]가 P의 직선): 강건 Wald p = %.4f\n",
             lh$`Pr(>Chisq)`[2]))
 cat(sprintf("추정 MTE(u) = %.1f %+.1f u   (참값: 40 - 50 u)\n",
@@ -118,7 +118,7 @@ truth <- c(ATE = mean(gain), ATT = mean(gain[D == 1]), ATU = mean(gain[D == 0]),
            PRTE_A = mean(gain[DA == 1 & D == 0]),            # 정책 A가 새로 끌어들인 사람의 평균 이득
            PRTE_B = mean(gain[DB == 1 & D == 0]))            # 정책 B가 새로 끌어들인 사람의 평균 이득
 
-cat("\n== 4. 한 곡선, 여러 모수 (월 소득, 만원) ==\n")
+cat("\n== 4. 한 곡선, 여러 모수 (월 소득, 만 원) ==\n")
 tab <- data.frame(추정치 = round(fit$est, 2), 부트스트랩SE = round(se_boot, 2), 참값 = round(truth, 2))
 print(tab)
 cat(sprintf("OLS(참여자-비참여자) = %.2f (SE %.2f)\n", coef(ols)["D"], se_hc(ols)))

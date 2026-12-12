@@ -9,8 +9,8 @@
 #  ③ bayesmeta로 위계 베이즈 모형(평균에 평평한 사전분포, tau에 균등 사전분포)을
 #     추정해 학교별 수축 추정치, 새 학교의 예측분포, A학교 효과가 28점 이상일 확률을 계산한다.
 # 자료: Rubin(1981, Journal of Educational Statistics 6(4)) 표 I의 공개된 요약 통계.
-# 본문에는 코드를 싣지 않았다. 실행하면 본문 상자의 출력이 그대로
-# 나온다(ch16_rlab_16_2_output.txt와 대조).
+# 본문에는 코드를 싣지 않았다. 실행하면 ch16_rlab_16_2_output.txt와 같은 출력이
+# 나온다(보조 웹 R Lab 16.2 페이지에는 그 일부를 실었다).
 # ==============================================================
 
 # ---- 0. 패키지 준비 ------------------------------------------------
@@ -46,7 +46,7 @@ bm <- bayesmeta(y = schools$y, sigma = schools$se, labels = schools$school,
                 # 평균 효과 mu: 사전분포를 지정하지 않으면 평평한(정보 없는) 사전분포를 쓴다
                 tau.prior = "uniform")                    # 학교 간 표준편차 tau: 균등 사전분포(Rubin과 같은 선택)
 cat("\n== ③ 위계 베이즈(bayesmeta) ==\n")
-cat(sprintf("tau 사후 중앙값 %.1f, 95%% 신용구간 상한 %.1f\n",
+cat(sprintf("tau 사후 중앙값 %.1f, 95%% 분위수(한쪽 95%% 상한) %.1f\n",
             bm$qposterior(tau.p = 0.5), bm$qposterior(tau.p = 0.95)))
 cat(sprintf("평균 효과 mu: 사후평균 %.1f, 95%% 신용구간 %.1f ~ %.1f\n",
             bm$summary["mean", "mu"], bm$summary["95% lower", "mu"], bm$summary["95% upper", "mu"]))

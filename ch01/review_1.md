@@ -10,11 +10,13 @@
 4. 선택편의의 세 요소 가운데 회귀와 매칭이 줄일 수 있는 것과 줄일 수 없는 것은 무엇인가?
 5. 최소검출효과를 절반으로 줄이려면 표본을 몇 배로 늘려야 하는가? 검정력이 낮은 연구에서 유의한 추정치가 참 효과를 부풀리는 이유는 무엇인가?
 6. 우산 문제와 기우제 문제를 구분하고, 공변량을 유연하게 통제한 DML 연구에도 남을 수 있는 편의의 원천을 들라.
+7. 이 책이 말하는 계량 인과추론은 무엇인가? 분석 기법만으로는 믿을 만한 인과적 결론을 얻을 수 없는 이유를 일곱 요소 가운데 두 가지 이상을 들어 설명하고, 정책평가가 아닌 학술 연구의 예 하나에 같은 요소를 적용해 보라.
 
 ## 더 읽을거리
 
 - Holland, P. W. (1986). Statistics and causal inference. “인과추론의 근본문제”라는 이름을 붙이고 이를 피하는 과학적 해법과 통계적 해법을 구분한 고전이다(1.1).
 - Heckman, J. J., Ichimura, H., Smith, J., & Todd, P. E. (1998). Characterizing selection bias using experimental data. 선택편의의 세 요소를 실험 자료로 분해한 논문으로, 6장의 예습이 된다(1.2.3).
+- Freedman, D. A. (1991). Statistical models and shoe leather. 통계 모형이 좋은 설계와 발품을 팔아 수집한 자료를 대신할 수 없다는 점을 보인 논문으로, 계량 인과추론이 분석 기법만이 아니라는 이 책의 관점과 이어진다(1.6.2).
 - Imbens, G. W. (2024). Causal inference in the social sciences. 지난 30년 인과추론 연구의 확산과 주요 방법, 아직 해결되지 않은 과제를 개관한다.
 - Deaton, A., & Cartwright, N. (2018). Understanding and misunderstanding randomized controlled trials. 무작위 실험이 보장하는 것과 보장하지 않는 것을 검토한 논문으로, 5장(5.3.2)과 13장의 예습이 된다(1.5.3).
 
