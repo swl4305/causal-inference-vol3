@@ -1,0 +1,42 @@
+== ① 자료(Rubin, 1981, 표 I) ==
+ school     y   se
+      A 28.39 14.9
+      B  7.94 10.2
+      C -2.75 16.3
+      D  6.82 11.0
+      E -0.64  9.4
+      F  0.63 11.4
+      G 18.01 10.4
+      H 12.16 17.6
+
+== ② 고전적 메타분석 ==
+고정효과 평균 7.87 (SE 4.17, 95% CI -0.29 ~ 16.03)
+Cochran Q = 4.56 (자유도 7, p = 0.71), I^2 = 0.0%
+REML: tau = 0.00, 평균 7.87 (95% CI -0.29 ~ 16.03), 95% 예측구간 -0.29 ~ 16.03
+DL:   tau = 0.00, 평균 7.87
+
+== ③ 위계 베이즈(bayesmeta) ==
+tau 사후 중앙값 5.2, 95% 신용구간 상한 17.3
+평균 효과 mu: 사후평균 8.1, 95% 신용구간 -2.2 ~ 18.4
+새 학교의 효과(예측분포) 95% 구간 -12.5 ~ 29.0
+ 학교  따로 부분풀링  하한 상한
+    A 28.39     11.6  -3.3 29.9
+    B  7.94      8.0  -4.8 20.9
+    C -2.75      6.3 -10.5 21.6
+    D  6.82      7.7  -5.7 21.0
+    E -0.64      5.5  -8.0 17.7
+    F  0.63      6.2  -8.2 19.5
+    G 18.01     10.7  -2.2 25.2
+    H 12.16      8.6  -7.2 25.3
+P(A학교 참 효과 >= 28 | 자료): 위계 베이즈 0.046; A학교만 따로 쓴 정규근사 0.510
+
+그림용 자료 저장: ch16_rlab_16_2_shrink.csv
+
+실행 환경: R version 4.6.0 (2026-04-24 ucrt), metafor 5.2.1, bayesmeta 3.5
+Warning messages:
+1: package 'metafor' was built under R version 4.6.1 
+2: package 'metadat' was built under R version 4.6.1 
+3: package 'bayesmeta' was built under R version 4.6.1 
+4: package 'forestplot' was built under R version 4.6.1 
+5: package 'checkmate' was built under R version 4.6.1 
+6: package 'mvtnorm' was built under R version 4.6.1 

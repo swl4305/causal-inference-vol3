@@ -1,0 +1,26 @@
+== ① 자료 ==
+평균 사전소득: 시범 지역 49.5만 원, 목표집단 79.2만 원
+참 평균 효과: 실험 표본(SATE) -2.63만 원, 목표집단(TATE) 4.79만 원
+
+== ② 추정 결과(만 원) ==
+           추정치 부트스트랩SE  참값
+SATE추정    -4.25         2.40 -2.63
+결과모형     5.26         1.77  4.79
+역오즈가중   3.37         4.82  4.79
+이중강건     4.85         1.75  4.79
+
+== ③ 점검 ==
+사전소득 평균: 가중 전 실험 표본 49.5, 가중 후 74.0, 목표집단 79.2
+가중치: 최댓값/평균 = 8.7, 유효 표본 크기 = 622명(실제 1000명)
+공통 분포범위: 목표집단 가운데 사전소득이 실험 표본의 최댓값(202만 원)을 넘는 사람 3.6%
+결과 모형: Breusch-Pagan p = 0.125; 처치·상호작용 계수(HC2 강건 표준오차)
+    Estimate Std. Error
+d    -16.170      2.853
+d:x    0.271      0.042
+VIF(중심화 후 d, x, d:x): 1, 1.93, 1.93
+
+실행 환경: R version 4.6.0 (2026-04-24 ucrt), sandwich 3.1.2, lmtest 0.9.40, car 3.1.5
+Warning messages:
+1: package 'sandwich' was built under R version 4.6.1 
+2: package 'lmtest' was built under R version 4.6.1 
+3: package 'car' was built under R version 4.6.1 

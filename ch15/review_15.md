@@ -1,22 +1,25 @@
 # 제15장 복습 문제와 더 읽을거리
 
-> 『계량 인과추론』 제15장 「AI와 실증연구: AI가 만든 변수, 워크플로·재현성, 논문 쓰기」의 보조 자료입니다. 종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 15장’에서 이 자료를 안내합니다.
+> 『계량 인과추론』 제15장 「처치효과에서 정책효과로: 한계처치효과와 충분통계량」의 보조 자료입니다. 종이책 장 끝의 ‘▶ 복습 문제와 더 읽을거리: 보조 웹 15장’에서 이 자료를 안내합니다.
 
 ## 복습 문제
 
-1. 계산 재현성, 강건성, 재현을 구별하라. 계산은 완벽하게 재현되었지만 코드에 오류가 있었던 논문을 예로 들어, 계산 재현을 통과해도 정확성이 보장되지 않는 이유를 설명하고 나머지 두 기준을 평가하려면 무엇이 더 필요한지 쓰라.
-2. [R Lab 15.1](rlab_15_1.md)에서 32개 명세의 중앙값이 −0.045로 부호까지 틀린 이유를 설명하라. 이 결과는 ‘명세 곡선의 중앙값을 보고하라’는 권고에 어떤 주의점을 시사하는가?
-3. Brodeur 외(2024)에 따르면 사전등록만 있는 연구에서는 p-해킹의 징후가 줄지 않았지만 사전분석계획이 함께 있는 연구에서는 적었다. 둘의 차이가 이런 결과를 낳는 이유를 설명하라.
-4. 설명변수의 고전적 측정오차와 결과변수의 고전적 측정오차가 효과 추정치에 미치는 영향은 어떻게 다른가? AI가 판정한 이진 결과변수의 오분류가 두 집단에서 같은 비율이어도 효과가 줄어드는 이유를 식 (15.2)로 설명하라.
-5. [R Lab 15.2](rlab_15_2.md)에서 짧은 글에서만 고른 검증 표본으로 보정한 PPI++가 AI 판정을 그대로 쓴 추정보다도 나빠진 이유를 설명하고, 검증 표본을 설계할 때 지켜야 할 원칙을 두 가지 쓰라.
-6. [사례 15.3]에서 LLM의 예측이 실제 효과와 상관계수 0.85를 보였는데도 정책 결정의 근거로 쓰기 어려운 이유는 무엇인가? LLM 응답을 쓰면서도 효과의 크기를 믿을 만하게 추정하는 설계를 제안하라.
+1. 여는 사례에서 도구변수 추정치(0.0951)와 비례 확대 정책의 MPRTE(0.0148)가 크게 다른 이유를 ‘누구의 평균인가’라는 관점에서 설명하라.
+2. 식 (15.1)의 선택 규칙에서 참여 확률이 $P(Z) = 0.2$에서 0.5로 오를 때 새로 참여하는 사람은 누구인가? $\text{MTE}(u) = 40 - 50u$라면 이 변화의 LATE는 얼마인가?
+3. Vytlacil(2002)의 동치 결과가 ‘MTE를 쓰면 LATE보다 강한 가정이 필요하다’는 주장에 대해 무엇을 말해 주는지, 그리고 새로운 가정이 실제로 필요해지는 지점은 어디인지 설명하라.
+4. 이득에 따른 선택이 있는 경우와 [사례 15.1]처럼 역선택이 있는 경우, 참여율을 높이는 정책의 PRTE는 ATE와 비교해 각각 어느 쪽으로 다를 것으로 예상되는가?
+5. [R Lab 15.1](rlab_15_1.md)에서 정책 A와 정책 B의 PRTE가 부호까지 다른 이유를 그림 15-2의 가중치로 설명하고, 정책 B의 추정치가 더 불확실한 이유를 공통 분포범위와 연결해 쓰라.
+6. Mogstad, Santos & Torgovitsky의 모기장 연구에서 함수 형태 제약을 풀자 경계가 넓어진 결과를 ‘가정의 강도와 결론의 정밀성 사이 관계’로 설명하라. 경계가 넓어도 정책 결정에 쓸 수 있는 경우는 언제인가?
+7. Harberger 공식 $dW/dt = t \cdot dx/dt$에서 수요와 공급의 기울기를 따로 알 필요가 없는 이유를 포락선 정리로 설명하라.
+8. Hendren의 직업훈련 계산에서 MVPF가 1.85와 1.52로 달라진 이유를 쓰고, 한국의 직업훈련 사업에 MVPF를 적용할 때 지불의사를 어떻게 정할지 제안하라.
 
 ## 더 읽을거리
 
-- Christensen, G., & Miguel, E. (2018). Transparency, reproducibility, and the credibility of economics research. *Journal of Economic Literature, 56*(3), 920–980. 출판편의, p-해킹, 사전등록, 자료 공개, 재현을 경제학의 증거로 정리한 종합 리뷰이다.
-- Brodeur, A., Mikola, D., Cook, N., Fiala, L., Brailey, T., Briggs, R., de Gendre, A., Dupraz, Y., Gabani, J., Gauriot, R., Haddad, J., Lima, G., Ankel-Peters, J., Dreber, A., Campbell, D., Kattan, L., Marino Fages, D., Mierisch, F., Sun, P., … Zhong, Y. (2026a). Reproducibility and robustness of economics and political science research. *Nature, 652*(8108), 151–156. 상위 학술지 논문 110편의 계산 재현과 강건성을 점검한 대규모 연구로, 재현 점검의 방법과 결과를 함께 보여 준다.
-- Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., & Zrnic, T. (2023). Prediction-powered inference. *Science, 382*(6671), 669–674. AI의 예측과 작은 검증 표본을 결합해 타당한 추론을 하는 방법의 출발점이다.
-- Ludwig, J., Mullainathan, S., & Rambachan, A. (2025). *Large language models: An applied econometric framework* (NBER Working Paper No. 33344). LLM의 쓰임을 예측 문제와 추정 문제로 나누고, 학습 누수와 검증 표본의 조건을 계량경제학의 언어로 정리한다.
+- Heckman, J. J., & Vytlacil, E. (2005). Structural equations, treatment effects, and econometric policy evaluation. *Econometrica, 73*(3), 669–738. MTE로 처치효과 문헌과 구조적 정책평가를 잇는 원전이다. 가중치와 정책관련 처치효과의 정의가 모두 여기에 있다.
+- Cornelissen, T., Dustmann, C., Raute, A., & Schönberg, U. (2016). From LATE to MTE: Alternative methods for the evaluation of policy interventions. *Labour Economics, 41*, 47–60. 응용 연구자를 위한 MTE 입문으로, 추정 절차와 가정을 단계별로 설명한다.
+- Mogstad, M., & Torgovitsky, A. (2018). Identification and extrapolation of causal effects with instrumental variables. *Annual Review of Economics, 10*, 577–613. 도구변수에서 정책관련 모수로 외삽하는 방법들을 부분식별의 틀로 묶어 정리한다.
+- Finkelstein, A., & Hendren, N. (2020). Welfare analysis meets causal inference. *Journal of Economic Perspectives, 34*(4), 146–167. 인과추정치로 MVPF를 계산하는 방법과 어떤 인과효과가 후생 분석에 필요한지를 쉬운 말로 설명한다.
+- Kleven, H. J. (2021). Sufficient statistics revisited. *Annual Review of Economics, 13*, 515–538. 충분통계량 접근의 세 가정과 그 일반화를 비판적으로 검토한다.
 
 ---
 [← 제15장 자료 목록](README.md) · [전체 목록](../README.md)
